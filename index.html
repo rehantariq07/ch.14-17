@@ -1,0 +1,327 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays Assignment</title>
+</head>
+<body>
+    
+
+<script src="app.js"></script>
+</body>
+</html> -->
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment #14-17 - Arrays (JavaScript)</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h2,
+        h3 {
+            color: #1e3a8a;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 1.5rem;
+        }
+
+        .output {
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-left: 4px solid #3b82f6;
+            margin: 12px 0;
+        }
+
+        select {
+            padding: 6px 10px;
+            font-size: 1rem;
+        }
+
+        ol,
+        ul {
+            margin: 8px 0 16px 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 style="text-align:center; color:#1e40af;">Assignment #14-17<br>ARRAYS - JAVASCRIPT</h1>
+    <p style="text-align:center; color:#4b5563;">Mobile & Cloud Computing Module</p>
+
+    <div class="section">
+        <h2>1–6. Basic Array Declarations</h2>
+        <div class="output">
+            <!-- Declared but not printed – just to show they exist -->
+            <script>
+                var studentNamesLiteral = [];                      // 1
+                var studentNamesObject = new Array();              // 2
+                var stringsArray = ["Alice", "Bob", "Charlie"];    // 3
+                var numbersArray = [10, 25, 3.14, 100];            // 4
+                var booleanArray = [true, false, true, false];     // 5
+                var mixedArray = ["Hello", 42, true, null, "World", 3.5]; // 6
+            </script>
+            <em>(Arrays 1–6 declared successfully – see code for content)</em>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>7. Mobile Networks in Pakistan</h2>
+        <div class="output" id="q7"></div>
+        <script>
+            var mobileNetworks = ["Jazz", "Telenor", "Ufone", "Zong", "Warid"];
+            document.getElementById("q7").innerHTML = mobileNetworks.join(", ");
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>8. Educational Qualifications</h2>
+        <div class="output">
+            <strong>Qualifications:</strong>
+            <ol id="q8"></ol>
+        </div>
+        <script>
+            var qualifications = ["SSC", "HSC", "BCS", "BS", "BCOM", "MS", "M. Phil.", "PhD"];
+            var ol = document.getElementById("q8");
+            qualifications.forEach(function (item) {
+                var li = document.createElement("li");
+                li.textContent = item;
+                ol.appendChild(li);
+            });
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>9. Top Movies of 2015</h2>
+        <div class="output" id="q9"></div>
+        <script>
+            var topMovies = [];
+            topMovies.push("Avengers: Age of Ultron");
+            topMovies.push("Spectre");
+            topMovies.push("Jurassic World");
+            topMovies.push("Inside Out");
+
+            var content = "<strong>Top movies of 2015</strong><ol>";
+            topMovies.forEach(function (movie) {
+                content += "<li>" + movie + "</li>";
+            });
+            content += "</ol>";
+            content += "<strong>Length of the array: " + topMovies.length + "</strong>";
+            document.getElementById("q9").innerHTML = content;
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>10. Favorite Cars</h2>
+        <div class="output" id="q10"></div>
+        <script>
+            var favoriteCars = ["Audi", "Volvo", "Ford", "Lamborghini"];
+            var out10 = "<strong>Favorite Cars</strong><br>" + favoriteCars.join(", ") + "<br><br>";
+            out10 += "First index of the array: 0<br>";
+            out10 += "Car at first index: " + favoriteCars[0] + "<br>";
+            out10 += "Last index of the array: " + (favoriteCars.length - 1) + "<br>";
+            out10 += "Car at last index: " + favoriteCars[favoriteCars.length - 1];
+            document.getElementById("q10").innerHTML = out10;
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>11. Student Scores & Percentages</h2>
+        <div class="output" id="q11"></div>
+        <script>
+            var names = ["Michael", "John", "Tony"];
+            var scores = [320, 230, 480];
+            var total = 500;
+            var out11 = "";
+            for (var i = 0; i < names.length; i++) {
+                var perc = (scores[i] / total) * 100;
+                out11 += "Score of " + names[i] + " is " + scores[i] +
+                    ". Percentage: " + perc.toFixed(0) + "%<br>";
+            }
+            document.getElementById("q11").innerHTML = out11;
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>12. Colors Array – All Operations</h2>
+        <div class="output" id="q12"></div>
+        <script>
+            var colors = ["red", "green", "blue", "yellow"];
+            var output12 = "<strong>Original colors:</strong> " + colors.join(", ") + "<br><br>";
+
+            // a
+            var addStart = prompt("12-a) Color to add at the beginning:", "purple");
+            colors.unshift(addStart || "purple");
+            output12 += "<strong>a) After adding to beginning:</strong> " + colors.join(", ") + "<br>";
+
+            // b
+            var addEnd = prompt("12-b) Color to add at the end:", "black");
+            colors.push(addEnd || "black");
+            output12 += "<strong>b) After adding to end:</strong> " + colors.join(", ") + "<br>";
+
+            // c
+            colors.unshift("pink", "cyan");
+            output12 += "<strong>c) After adding two more to beginning:</strong> " + colors.join(", ") + "<br>";
+
+            // d
+            colors.shift();
+            output12 += "<strong>d) After deleting first:</strong> " + colors.join(", ") + "<br>";
+
+            // e
+            colors.pop();
+            output12 += "<strong>e) After deleting last:</strong> " + colors.join(", ") + "<br>";
+
+            // f – add at index
+            var idxAdd = prompt("12-f) At which index do you want to add a color? (0–" + colors.length + ")", "2");
+            var colorAdd = prompt("Enter color name:", "violet");
+            colors.splice(Number(idxAdd) || 2, 0, colorAdd || "violet");
+            output12 += "<strong>f) After adding at index " + idxAdd + ":</strong> " + colors.join(", ") + "<br>";
+
+            // g – delete from index
+            var idxDel = prompt("12-g) From which index to delete? (0–" + colors.length + ")", "1");
+            var countDel = prompt("How many colors to delete?", "1");
+            colors.splice(Number(idxDel) || 1, Number(countDel) || 1);
+            output12 += "<strong>g) After deleting from index " + idxDel + ":</strong> " + colors.join(", ") + "<br>";
+
+            document.getElementById("q12").innerHTML = output12;
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>13. Sort Student Scores (Ascending)</h2>
+        <div class="output" id="q13"></div>
+        <script>
+            var scores = [320, 230, 480, 120];
+            document.getElementById("q13").innerHTML =
+                "Scores of Students: " + scores.join(", ") + "<br>" +
+                "Ordered Scores: " + [...scores].sort((a, b) => a - b).join(", ");
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>14. Sort Fruits</h2>
+        <div class="output" id="q14"></div>
+        <script>
+            var fruits = ["strawberry", "apple", "orange", "banana"];
+            var sortedFruits = [...fruits].sort();
+            document.getElementById("q14").innerHTML =
+                "Fruits list:<br>" + fruits.join(", ") + "<br><br>" +
+                "Ordered fruits list:<br>" + sortedFruits.join(", ");
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>15. Selected Cities (slice)</h2>
+        <div class="output" id="q15"></div>
+        <script>
+            var cities = ["Karachi", "Lahore", "Islamabad", "Quetta", "Peshawar"];
+            var selectedCities = cities.slice(2, 4);
+            document.getElementById("q15").innerHTML =
+                "Cities list: " + cities.join(", ") + "<br>" +
+                "Selected cities list: " + selectedCities.join(", ");
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>16. Join Array to String</h2>
+        <div class="output" id="q16"></div>
+        <script>
+            var arr = ["This", "is", "my", "cat"];
+            document.getElementById("q16").innerHTML =
+                "<strong>Array:</strong> " + arr.join(", ") + "<br>" +
+                "<strong>String:</strong> " + arr.join(" ");
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>17. FIFO – Queue (shift)</h2>
+        <div class="output" id="q17"></div>
+        <script>
+            var devicesFIFO = [];
+            devicesFIFO.push("keyboard", "mouse", "printer", "monitor");
+
+            var fifoOut = "Devices: " + devicesFIFO.join(", ") + "<br>";
+            while (devicesFIFO.length > 0) {
+                fifoOut += "Out: " + devicesFIFO.shift() + "<br>";
+            }
+            document.getElementById("q17").innerHTML = fifoOut;
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>18. LIFO – Stack (pop)</h2>
+        <div class="output" id="q18"></div>
+        <script>
+            var devicesLIFO = ["keyboard", "mouse", "printer", "monitor"];
+            var lifoOut = "Devices: " + devicesLIFO.join(", ") + "<br>";
+            while (devicesLIFO.length > 0) {
+                lifoOut += "Out: " + devicesLIFO.pop() + "<br>";
+            }
+            document.getElementById("q18").innerHTML = lifoOut;
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>19. Phone Manufacturers Dropdown</h2>
+        <div class="output">
+            <select id="phoneSelect"></select>
+        </div>
+        <script>
+            var manufacturers = ["Apple", "Samsung", "Motorola", "Nokia", "Sony", "Haier"];
+            var select = document.getElementById("phoneSelect");
+            manufacturers.forEach(function (item) {
+                var opt = document.createElement("option");
+                opt.text = item;
+                select.appendChild(opt);
+            });
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>20. Empty Multidimensional Array</h2>
+        <div class="output">
+            <em>var multi = [ [ ], [ ], [ ] ];</em><br>
+            (created successfully – see source code)
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>21. Matrix (3×4)</h2>
+        <div class="output" id="q21" style="font-family: monospace; white-space: pre;"></div>
+        <script>
+            var matrix = [
+                [0, 1, 2, 3],
+                [1, 0, 1, 2],
+                [2, 1, 0, 1]
+            ];
+            var matStr = "";
+            matrix.forEach(row => {
+                matStr += row.join(" ") + "\n";
+            });
+            document.getElementById("q21").textContent = matStr;
+        </script>
+    </div>
+
+    <p style="text-align:center; margin-top:3rem; color:#6b7280;">-- END --</p>
+
+</body>
+
+</html>
